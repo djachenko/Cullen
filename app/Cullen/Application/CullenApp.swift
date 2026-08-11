@@ -11,14 +11,23 @@ import SwinjectAutoregistration
 
 @main
 struct Cullen: App {
+    @State private var gate: MigrationGate
+
     init() {
         KingfisherConfiguration.configure()
 
+        let gate = Cullen.resolver ~> MigrationGate.self
+        _gate = State(initialValue: gate)
+
+        // Своей таской: диалог пермишена на нотификации подвешивает её на неопределённое
+        // время, и миграции не должны ждать, пока пользователь до него доберётся.
         Task {
             await (Cullen.resolver ~> (SigningExpirationService.self, with: LogCategory.app))
                 .scheduleExpirationNotifications()
+        }
 
-            await (Cullen.resolver ~> MigrationService.self).runMigrations()
+        Task {
+            await gate.open()
 
             try? await (Cullen.resolver ~> BackupDecisionsUseCase.self).execute(force: false)
 
@@ -28,7 +37,13 @@ struct Cullen: App {
 
     var body: some Scene {
         WindowGroup {
-            Cullen.resolver ~> (AppCoordinatorView.self, with: AppDestination.photosetFeed)
+            Group {
+                if gate.isReady {
+                    Cullen.resolver ~> (AppCoordinatorView.self, with: AppDestination.photosetFeed)
+                } else {
+                    ProgressView()
+                }
+            }
         }
     }
 }
