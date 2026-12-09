@@ -9,17 +9,27 @@ import Testing
 
 
 struct DecisionsCodableFormatFalloutMigrationTests {
-    static let photosetName = "26.03.22.fen_init_lab"
-
     // Формат-фоллаут: Codable-обёртка когда-то записала enum как {"approved":{}}.
     @Test
     func unwrapsCorruptedCodableFormat() async throws {
         let sandbox = try Sandbox()
-        try sandbox.write(#"{"ZSC_1":{"approved":{}},"ZSC_2":{"rejected":{}}}"#)
+        try sandbox.write(#"""
+        {
+            "ZSC_1": {
+                "approved": {}
+            },
+            "ZSC_2": {
+                "rejected": {}
+            }
+        }
+        """#)
 
         try await sandbox.migration.run {}
 
-        #expect(try sandbox.read() == ["ZSC_1": .approved, "ZSC_2": .rejected])
+        #expect(try sandbox.read() == [
+            "ZSC_1": .approved,
+            "ZSC_2": .rejected,
+        ])
     }
 
     @Test
@@ -62,15 +72,16 @@ private struct Sandbox {
     private let file: URL
 
     init() throws {
+        let photosetName = "26.03.22.fen_init_lab"
         let root = URL.temporaryDirectory.appending(component: UUID().uuidString)
         let decisions = root.appending(component: "Cullen").appending(component: "decisions")
 
         try FileManager.default.createDirectory(at: decisions, withIntermediateDirectories: true)
 
-        file = decisions.appending(component: "\(DecisionsCodableFormatFalloutMigrationTests.photosetName).json")
+        file = decisions.appending(component: "\(photosetName).json")
         migration = DecisionsCodableFormatFalloutMigration(
             photosetsRepository: MockPhotosetsRepository(
-                photosets: [.stub(id: DecisionsCodableFormatFalloutMigrationTests.photosetName, photos: [])]
+                photosets: [.stub(id: photosetName, photos: [])]
             ),
             fileManager: SandboxFileManager(root: root)
         )
