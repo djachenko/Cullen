@@ -11,14 +11,24 @@ import SwinjectAutoregistration
 
 @main
 struct Cullen: App {
+    @State private var gate: MigrationGate
+
     init() {
         KingfisherConfiguration.configure()
 
+        let gate = Cullen.resolver ~> MigrationGate.self
+        _gate = State(initialValue: gate)
+
+        // Scheduling signing-expiration reminders can trigger the iOS notification
+        // permission dialog via UNUserNotificationCenter.requestAuthorization.
+        // Run this separately so migrations can finish while iOS waits for a response.
         Task {
             await (Cullen.resolver ~> (SigningExpirationService.self, with: LogCategory.app))
                 .scheduleExpirationNotifications()
+        }
 
-            await (Cullen.resolver ~> MigrationService.self).runMigrations()
+        Task {
+            await gate.open()
 
             try? await (Cullen.resolver ~> BackupDecisionsUseCase.self).execute(force: false)
 
@@ -28,7 +38,13 @@ struct Cullen: App {
 
     var body: some Scene {
         WindowGroup {
-            Cullen.resolver ~> (AppCoordinatorView.self, with: AppDestination.photosetFeed)
+            Group {
+                if gate.isReady {
+                    Cullen.resolver ~> (AppCoordinatorView.self, with: AppDestination.photosetFeed)
+                } else {
+                    ProgressView()
+                }
+            }
         }
     }
 }

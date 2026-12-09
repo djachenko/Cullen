@@ -10,6 +10,7 @@
 		4E0773422EB487C92497F397 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8F0B1F362C4EDAEEFCC7E88B /* Foundation.framework */; };
 		D002A4842F6DC9040053419C /* PopGestureRecognizerSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = D002A4832F6DC9040053419C /* PopGestureRecognizerSwiftUI */; };
 		D055F2F32F66A1F900380F46 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = D055F2F22F66A1F900380F46 /* Kingfisher */; };
+		D07A03210000000000000003 /* JustKittenDI in Frameworks */ = {isa = PBXBuildFile; productRef = D07A03210000000000000002 /* JustKittenDI */; };
 		D0999ED62F4645E100D352C3 /* SwinjectAutoregistration in Frameworks */ = {isa = PBXBuildFile; productRef = D0999ED52F4645E100D352C3 /* SwinjectAutoregistration */; };
 		D0DE9E010000000000000003 /* DequeModule in Frameworks */ = {isa = PBXBuildFile; productRef = D0DE9E010000000000000002 /* DequeModule */; };
 /* End PBXBuildFile section */
@@ -80,6 +81,7 @@
 			files = (
 				D002A4842F6DC9040053419C /* PopGestureRecognizerSwiftUI in Frameworks */,
 				D055F2F32F66A1F900380F46 /* Kingfisher in Frameworks */,
+				D07A03210000000000000003 /* JustKittenDI in Frameworks */,
 				D0999ED62F4645E100D352C3 /* SwinjectAutoregistration in Frameworks */,
 				D0DE9E010000000000000003 /* DequeModule in Frameworks */,
 			);
@@ -166,6 +168,7 @@
 			);
 			name = Cullen;
 			packageProductDependencies = (
+				D07A03210000000000000002 /* JustKittenDI */,
 				D0999ED52F4645E100D352C3 /* SwinjectAutoregistration */,
 				D055F2F22F66A1F900380F46 /* Kingfisher */,
 				D002A4832F6DC9040053419C /* PopGestureRecognizerSwiftUI */,
@@ -200,6 +203,7 @@
 			mainGroup = D0C3DE722EDD91AD0068307C;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				D07A03210000000000000001 /* XCRemoteSwiftPackageReference "justkitten-swift" */,
 				D043D9B52EDD9F37009F2100 /* XCRemoteSwiftPackageReference "SwiftLint" */,
 				D0999ED42F4645E100D352C3 /* XCRemoteSwiftPackageReference "SwinjectAutoregistration" */,
 				D055F2F12F66A1F900380F46 /* XCRemoteSwiftPackageReference "Kingfisher" */,
@@ -564,6 +568,14 @@
 				minimumVersion = 8.8.0;
 			};
 		};
+		D07A03210000000000000001 /* XCRemoteSwiftPackageReference "justkitten-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/djachenko/justkitten-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.3.0;
+			};
+		};
 		D0999ED42F4645E100D352C3 /* XCRemoteSwiftPackageReference "SwinjectAutoregistration" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Swinject/SwinjectAutoregistration.git";
@@ -592,6 +604,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D055F2F12F66A1F900380F46 /* XCRemoteSwiftPackageReference "Kingfisher" */;
 			productName = Kingfisher;
+		};
+		D07A03210000000000000002 /* JustKittenDI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D07A03210000000000000001 /* XCRemoteSwiftPackageReference "justkitten-swift" */;
+			productName = JustKittenDI;
 		};
 		D0999ED52F4645E100D352C3 /* SwinjectAutoregistration */ = {
 			isa = XCSwiftPackageProductDependency;

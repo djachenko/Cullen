@@ -5,7 +5,9 @@
 //  Created by justin on 19/2/26.
 //
 
+import JustKittenDI
 import Swinject
+import SwinjectAutoregistration
 
 
 final class AppAssembly: Assembly {
@@ -15,5 +17,8 @@ final class AppAssembly: Assembly {
             .inObjectScope(.container)
 
         container.autoregister(AppCoordinatorView.init)
+
+        container.autoregisterOnMain(MigrationGate.init)
+            .inObjectScope(.container)
     }
 }
