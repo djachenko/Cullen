@@ -36,7 +36,7 @@ extension BackupDecisionsUseCaseImpl: BackupDecisionsUseCase {
             return
         }
 
-        try await backupRepository.createBackup(id: stamp())
+        try await backupRepository.createBackup(id: Date().backupStamp)
         try await prune()
     }
 }
@@ -48,10 +48,6 @@ private extension BackupDecisionsUseCaseImpl {
         }
 
         return Date().timeIntervalSince(backup.date) >= Constants.cooldown
-    }
-
-    func stamp() -> String {
-        Date().formatted(.iso8601.dateSeparator(.omitted).timeSeparator(.omitted))
     }
 
     func prune() async throws {

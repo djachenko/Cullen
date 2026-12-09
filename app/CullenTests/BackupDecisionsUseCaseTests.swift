@@ -12,6 +12,13 @@ struct BackupDecisionsUseCaseTests {
     private static let cooldown: TimeInterval = 6 * 60 * 60
 
     @Test
+    func formatsBackupStampInUTCWithoutSeparators() {
+        let date = Date(timeIntervalSince1970: 0.5)
+
+        #expect(date.backupStamp == "19700101T000000Z")
+    }
+
+    @Test
     func createsBackupWhenNoneExist() async throws {
         let repository = FakeDecisionsBackupRepository()
 
