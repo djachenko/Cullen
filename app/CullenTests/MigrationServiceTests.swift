@@ -76,7 +76,7 @@ private struct TestMigration: Migration {
     let events: MigrationEvents
     let writes: [String]
 
-    func run(beforeWriting: () async throws -> Void) async throws {
+    func run(beforeWriting: BeforeWriting) async throws {
         for write in writes {
             try await beforeWriting()
             events.values.append(write)

@@ -22,7 +22,7 @@ final class DecisionsRemoveSuffixMigration: Migration {
         self.photosetsRepository = photosetsRepository
     }
 
-    func run(beforeWriting: () async throws -> Void) async throws {
+    func run(beforeWriting: BeforeWriting) async throws {
         let photosetIds = try await photosetsRepository.getPhotosetIds()
 
         for photosetId in photosetIds {

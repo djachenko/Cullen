@@ -32,7 +32,7 @@ final class DecisionsCodableFormatFalloutMigration: Migration {
         self.photosetsRepository = photosetsRepository
     }
 
-    func run(beforeWriting: () async throws -> Void) async throws {
+    func run(beforeWriting: BeforeWriting) async throws {
         guard let directory else {
             return
         }

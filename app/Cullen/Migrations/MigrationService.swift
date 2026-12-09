@@ -9,11 +9,13 @@ import Foundation
 
 
 protocol Migration {
+    typealias BeforeWriting = () async throws -> Void
+
     /// nil = запускать каждый раз
     var key: String? { get }
 
     /// Вызывать beforeWriting непосредственно перед каждой записью решений.
-    func run(beforeWriting: () async throws -> Void) async throws
+    func run(beforeWriting: BeforeWriting) async throws
 }
 
 extension Migration {
