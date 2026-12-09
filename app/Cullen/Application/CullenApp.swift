@@ -19,8 +19,9 @@ struct Cullen: App {
         let gate = Cullen.resolver ~> MigrationGate.self
         _gate = State(initialValue: gate)
 
-        // Своей таской: диалог пермишена на нотификации подвешивает её на неопределённое
-        // время, и миграции не должны ждать, пока пользователь до него доберётся.
+        // Scheduling signing-expiration reminders can trigger the iOS notification
+        // permission dialog via UNUserNotificationCenter.requestAuthorization.
+        // Run this separately so migrations can finish while iOS waits for a response.
         Task {
             await (Cullen.resolver ~> (SigningExpirationService.self, with: LogCategory.app))
                 .scheduleExpirationNotifications()

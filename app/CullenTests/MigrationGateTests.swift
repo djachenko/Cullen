@@ -28,8 +28,7 @@ struct MigrationGateTests {
         #expect(migration.runs == 1)
     }
 
-    // Суть фикса: пока миграция работает, фид показывать нельзя — иначе
-    // DecisionsUseCaseImpl успеет закешировать домигрированные решения (ADR-05).
+    // The feed must stay hidden while migrations can still rewrite decisions.
     @Test
     func keepsGateClosedWhileMigrationRuns() async throws {
         let migration = ObservingMigration()
@@ -53,7 +52,6 @@ struct MigrationGateTests {
         #expect(migration.runs == 1)
     }
 
-    // Упавшая миграция не должна оставить приложение на бесконечном спиннере.
     @Test
     func opensEvenWhenMigrationFails() async throws {
         let gate = MigrationGate(migrationService: service(migrations: [FailingMigration()]))

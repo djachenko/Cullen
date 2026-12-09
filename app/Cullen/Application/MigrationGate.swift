@@ -2,15 +2,16 @@
 //  MigrationGate.swift
 //  Cullen
 //
-//  Держит UI закрытым, пока миграции не отработали. Инвариант ADR-05: кеш решений
-//  не инвалидируется, потому что до первого экрана его некому наполнить — а это
-//  верно ровно до тех пор, пока фид не показывают раньше миграций.
-//
 
 import Foundation
 import Observation
 
 
+/// Keeps the feed hidden until startup migrations finish.
+///
+/// Feed cards read decisions to calculate their statistics. If they load before a
+/// migration rewrites the decision files, `DecisionsUseCaseImpl` can cache the old
+/// values and keep serving them for the rest of the session.
 @MainActor
 @Observable
 final class MigrationGate {
@@ -22,7 +23,6 @@ final class MigrationGate {
         self.migrationService = migrationService
     }
 
-    // Повторный вызов после завершения миграций ничего не делает.
     func open() async {
         guard !isReady else {
             return
