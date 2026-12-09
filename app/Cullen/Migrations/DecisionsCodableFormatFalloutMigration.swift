@@ -32,7 +32,7 @@ final class DecisionsCodableFormatFalloutMigration: Migration {
         self.photosetsRepository = photosetsRepository
     }
 
-    func run() async throws {
+    func run(beforeWriting: () async throws -> Void) async throws {
         guard let directory else {
             return
         }
@@ -55,6 +55,7 @@ final class DecisionsCodableFormatFalloutMigration: Migration {
                 return Decision(rawValue: dict.keys.first!)
             }
 
+            try await beforeWriting()
             try migrated.toJson(at: photosetDecisionsURL)
         }
     }
