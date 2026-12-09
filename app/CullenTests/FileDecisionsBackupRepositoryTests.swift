@@ -30,8 +30,7 @@ struct FileDecisionsBackupRepositoryTests {
         #expect(try await sandbox.repository.backups().isEmpty)
     }
 
-    // Стартовый снимок и премиграционный попадают в одну секунду — второй
-    // не должен ни падать, ни затирать первый.
+    // Снимок с тем же идентификатором не затирает существующую копию.
     @Test
     func keepsFirstBackupWhenIdRepeats() async throws {
         let sandbox = try Sandbox()

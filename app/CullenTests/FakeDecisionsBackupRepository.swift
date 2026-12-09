@@ -18,7 +18,7 @@ final class FakeDecisionsBackupRepository: DecisionsBackupRepository {
     }
 
     func backups() async throws -> [DecisionsBackup] {
-        stored.sorted { $0.date > $1.date }
+        stored.sorted(by: \.date, reverse: true)
     }
 
     func createBackup(id: String) async throws {

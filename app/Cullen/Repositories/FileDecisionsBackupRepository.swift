@@ -45,7 +45,7 @@ extension FileDecisionsBackupRepository: DecisionsBackupRepository {
                     .creationDate
                     .map { DecisionsBackup(id: url.lastPathComponent, date: $0) }
             }
-            .sorted { $0.date > $1.date }
+            .sorted(by: \.date, reverse: true)
     }
 
     func createBackup(id: String) async throws {
@@ -55,7 +55,7 @@ extension FileDecisionsBackupRepository: DecisionsBackupRepository {
 
         let destination = backupsDirectory.appending(component: id)
 
-        // Метка секундная: старт и премиграционный прогон попадают в одну и ту же.
+        // Повторный запрос с той же секундной меткой сохраняет первый снимок.
         guard !fileManager.fileExists(atPath: destination.path()) else {
             return
         }
