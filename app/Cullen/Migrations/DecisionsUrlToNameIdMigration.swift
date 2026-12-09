@@ -9,8 +9,6 @@ import Foundation
 
 
 final class DecisionsUrlToNameIdMigration: Migration {
-    let key: String? = nil
-
     private let decisionsRepository: DecisionsRepository
     private let photosetsRepository: PhotosetsRepository
 
@@ -22,7 +20,7 @@ final class DecisionsUrlToNameIdMigration: Migration {
         self.photosetsRepository = photosetsRepository
     }
 
-    func run() async throws {
+    func run(beforeWriting: BeforeWriting) async throws {
         let photosetIds = try await photosetsRepository.getPhotosetIds()
 
         for photosetId in photosetIds {
@@ -50,6 +48,7 @@ final class DecisionsUrlToNameIdMigration: Migration {
                 continue
             }
 
+            try await beforeWriting()
             try await decisionsRepository.save(decisions: migrated, for: photosetId)
         }
     }

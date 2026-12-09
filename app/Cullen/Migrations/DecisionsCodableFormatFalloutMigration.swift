@@ -14,8 +14,6 @@ final class DecisionsCodableFormatFalloutMigration: Migration {
         static let subdirectory  = "decisions"
     }
 
-    let key: String? = nil
-
     private let photosetsRepository: PhotosetsRepository
 
     private let fileManager = FileManager.default
@@ -34,7 +32,7 @@ final class DecisionsCodableFormatFalloutMigration: Migration {
         self.photosetsRepository = photosetsRepository
     }
 
-    func run() async throws {
+    func run(beforeWriting: BeforeWriting) async throws {
         guard let directory else {
             return
         }
@@ -57,6 +55,7 @@ final class DecisionsCodableFormatFalloutMigration: Migration {
                 return Decision(rawValue: dict.keys.first!)
             }
 
+            try await beforeWriting()
             try migrated.toJson(at: photosetDecisionsURL)
         }
     }

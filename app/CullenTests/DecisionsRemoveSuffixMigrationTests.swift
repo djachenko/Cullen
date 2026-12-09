@@ -41,8 +41,14 @@ struct DecisionsRemoveSuffixMigrationTests {
         ]
         let repository = MockDecisionsRepository(stored: [Fixture.photosetId: expected.withSuffixes()])
 
-        try await migration(decisions: repository).run()
+        var requestedBackup = false
 
+        try await migration(decisions: repository).run {
+            #expect(repository.saves.isEmpty)
+            requestedBackup = true
+        }
+
+        #expect(requestedBackup)
         #expect(try await repository.load(for: Fixture.photosetId) == expected)
     }
 
@@ -50,7 +56,9 @@ struct DecisionsRemoveSuffixMigrationTests {
     func skipsPhotosetWithoutDecisions() async throws {
         let repository = MockDecisionsRepository(stored: [Fixture.photosetId: [:]])
 
-        try await migration(decisions: repository).run()
+        try await migration(decisions: repository).run {
+            Issue.record("A migration without changes should not request a backup")
+        }
 
         #expect(repository.saves.isEmpty)
     }
@@ -59,7 +67,9 @@ struct DecisionsRemoveSuffixMigrationTests {
     func skipsAlreadyMigratedKeys() async throws {
         let repository = MockDecisionsRepository(stored: [Fixture.photosetId: [Fixture.firstPhoto: .approved]])
 
-        try await migration(decisions: repository).run()
+        try await migration(decisions: repository).run {
+            Issue.record("A migration without changes should not request a backup")
+        }
 
         #expect(repository.saves.isEmpty)
     }
@@ -80,7 +90,7 @@ struct DecisionsRemoveSuffixMigrationTests {
         try await DecisionsRemoveSuffixMigration(
             decisionsRepository: repository,
             photosetsRepository: photosets
-        ).run()
+        ).run {}
 
         #expect(try await repository.load(for: Fixture.photosetId) == expected)
         #expect(try await repository.load(for: Fixture.otherPhotosetId) == otherExpected)
