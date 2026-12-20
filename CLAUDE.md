@@ -28,7 +28,7 @@ Cullen — инструмент для отбора фотографий со с
 | **Язык** | Swift 5.9+, async/await |
 | **UI** | SwiftUI |
 | **iOS** | 17.6+ |
-| **DI** | Swinject + SwinjectAutoregistration |
+| **DI** | Swinject, SwinjectAutoregistration, JustKittenDI и ParaMap |
 | **Изображения** | Kingfisher |
 | **Линтер** | SwiftLint |
 
@@ -36,7 +36,7 @@ Cullen — инструмент для отбора фотографий со с
 
 ## DI-соглашения
 
-Поверх Swinject написаны два расширения в `Utils/`.
+Дополнения для Swinject предоставляет JustKitten: регистрации — `JustKittenDI`, параметры дочернего контейнера — `ParaMap`.
 
 **Autoregistration** — `autoregister` без явного `.self`, тип выводится из инициализатора:
 ```swift
@@ -69,10 +69,13 @@ container.autoregister(PhotosetDetailViewModel.init) // PhotosetId резолв�
 
 ## Структура проекта
 
+Приложение собрано из SwiftPM-модуля `CullenModule` и тонкой оболочки `CullenApp/`.
+Тесты модуля находятся в `CullenModule/Tests/`. Для работы с приложением и тестами пакета откройте `Cullen.xcworkspace` и используйте схему `Cullen_tests`.
+
 ```
-Cullen/
+CullenModule/Sources/
 ├── Application/
-│   ├── CullenApp.swift              # Entry point, Assembler
+│   ├── CullenApp.swift              # Публичный вход модуля и Assembler
 │   ├── AppAssembly.swift            # DI регистрации для App-слоя
 │   ├── AppCoordinator.swift         # NavigationPath + навигационные actions
 │   ├── AppCoordinatorView.swift     # NavigationStack + switch по destinations
@@ -111,12 +114,9 @@ Cullen/
 │   ├── PhotosetDetail/
 │   └── PhotoViewer/
 │
-├── Utils/
-│   ├── Autoregistration.swift       # autoregister(Type.init) без .self, parameter packs
-│   └── ParaMap.swift                # ParaMap + ~> оператор с with: для child container DI
+├── Utils/                           # Жесты и вспомогательные типы приложения
 │
-├── Extensions/
-└── Assets.xcassets
+└── Extensions/
 ```
 
 **Правило:** новый экран = новая папка в `Modules/` со своим `Assembly`, `View` и `ViewModel`.

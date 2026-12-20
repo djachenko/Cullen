@@ -1,0 +1,5 @@
+#include "App-Common.xcconfig"
+
+ENABLE_USER_SCRIPT_SANDBOXING = NO
+INFOPLIST_KEY_CFBundleDisplayName = CULLEN_DEV
+PRODUCT_BUNDLE_IDENTIFIER = siberia.djachenko.ios.Cullen-dev

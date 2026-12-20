@@ -1,0 +1,20 @@
+{
+  "configurations": [
+    {
+      "id": "3264AECB-C87E-4417-959B-C4A562365D78",
+      "name": "Default",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {},
+  "testTargets": [
+    {
+      "target": {
+        "containerPath": "container:.",
+        "identifier": "CullenModuleTests",
+        "name": "CullenModuleTests"
+      }
+    }
+  ],
+  "version": 1
+}

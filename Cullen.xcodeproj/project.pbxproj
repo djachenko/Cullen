@@ -7,113 +7,50 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		4E0773422EB487C92497F397 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8F0B1F362C4EDAEEFCC7E88B /* Foundation.framework */; };
-		D002A4842F6DC9040053419C /* PopGestureRecognizerSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = D002A4832F6DC9040053419C /* PopGestureRecognizerSwiftUI */; };
-		D055F2F32F66A1F900380F46 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = D055F2F22F66A1F900380F46 /* Kingfisher */; };
-		D07A03210000000000000003 /* JustKittenDI in Frameworks */ = {isa = PBXBuildFile; productRef = D07A03210000000000000002 /* JustKittenDI */; };
-		D0999ED62F4645E100D352C3 /* SwinjectAutoregistration in Frameworks */ = {isa = PBXBuildFile; productRef = D0999ED52F4645E100D352C3 /* SwinjectAutoregistration */; };
-		D0DE9E010000000000000003 /* DequeModule in Frameworks */ = {isa = PBXBuildFile; productRef = D0DE9E010000000000000002 /* DequeModule */; };
+		A11111111111111111111111 /* CullenModule in Frameworks */ = {isa = PBXBuildFile; productRef = A22222222222222222222222 /* CullenModule */; };
 /* End PBXBuildFile section */
-
-/* Begin PBXContainerItemProxy section */
-		5030C2FB85A12DADD1D7864C /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = D0C3DE732EDD91AD0068307C /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = D0C3DE7A2EDD91AD0068307C;
-			remoteInfo = Cullen;
-		};
-/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		179616E111B545BAAF873091 /* Cullen.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Cullen.xcconfig; sourceTree = "<group>"; };
-		8F0B1F362C4EDAEEFCC7E88B /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		C3ECAECC0277B2B389434D67 /* CullenTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CullenTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D0C3DE7B2EDD91AD0068307C /* Cullen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cullen.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		D002A5C32F6F04410053419C /* Exceptions for "Cullen" folder in "Cullen" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				__trash/BottomBar.swift,
-				__trash/CullenNavigationBar.swift,
-				__trash/MockPhotoRepository.swift,
-				__trash/MockServices.swift,
-				__trash/NavBar.swift,
-				__trash/PhotoDetailDisplayModel.swift,
-				__trash/PhotoFilter.swift,
-				__trash/RepositoryProtocols.swift,
-				__trash/SwipeHintsView.swift,
-			);
-			target = D0C3DE7A2EDD91AD0068307C /* Cullen */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		D0C3DE7D2EDD91AD0068307C /* Cullen */ = {
+		87CA05E5AA190C9D446A20CE /* Configurations */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				D002A5C32F6F04410053419C /* Exceptions for "Cullen" folder in "Cullen" target */,
 			);
-			path = Cullen;
+			path = Configurations;
 			sourceTree = "<group>";
 		};
-		7F9D25D3414F4AA0318FC114 /* CullenTests */ = {
+		D0C3DE7D2EDD91AD0068307C /* CullenApp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = CullenTests;
+			exceptions = (
+			);
+			path = CullenApp;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		4F6DC80D29B47B88D12DF55B /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				4E0773422EB487C92497F397 /* Foundation.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		D0C3DE782EDD91AD0068307C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D002A4842F6DC9040053419C /* PopGestureRecognizerSwiftUI in Frameworks */,
-				D055F2F32F66A1F900380F46 /* Kingfisher in Frameworks */,
-				D07A03210000000000000003 /* JustKittenDI in Frameworks */,
-				D0999ED62F4645E100D352C3 /* SwinjectAutoregistration in Frameworks */,
-				D0DE9E010000000000000003 /* DequeModule in Frameworks */,
+				A11111111111111111111111 /* CullenModule in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		3EE01BEA0B433097A5DEF26D /* iOS */ = {
-			isa = PBXGroup;
-			children = (
-				8F0B1F362C4EDAEEFCC7E88B /* Foundation.framework */,
-			);
-			name = iOS;
-			sourceTree = "<group>";
-		};
-		51B102D0615A54E4930CBF8C /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				3EE01BEA0B433097A5DEF26D /* iOS */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 		D0C3DE722EDD91AD0068307C = {
 			isa = PBXGroup;
 			children = (
-				D0C3DE7D2EDD91AD0068307C /* Cullen */,
+				D0C3DE7D2EDD91AD0068307C /* CullenApp */,
 				179616E111B545BAAF873091 /* Cullen.xcconfig */,
 				D0C3DE7C2EDD91AD0068307C /* Products */,
-				51B102D0615A54E4930CBF8C /* Frameworks */,
-				7F9D25D3414F4AA0318FC114 /* CullenTests */,
+				87CA05E5AA190C9D446A20CE /* Configurations */,
 			);
 			sourceTree = "<group>";
 		};
@@ -121,7 +58,6 @@
 			isa = PBXGroup;
 			children = (
 				D0C3DE7B2EDD91AD0068307C /* Cullen.app */,
-				C3ECAECC0277B2B389434D67 /* CullenTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -129,27 +65,6 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		01A1C838F02C14A031332463 /* CullenTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 79D7257FFFDB0F6D10159750 /* Build configuration list for PBXNativeTarget "CullenTests" */;
-			buildPhases = (
-				235277B4F6E9DAC6F71BD284 /* Sources */,
-				4F6DC80D29B47B88D12DF55B /* Frameworks */,
-				E5E7C40CD7BEDD47D24C4217 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				8B7DF8ABF1C4969FE33832D3 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				7F9D25D3414F4AA0318FC114 /* CullenTests */,
-			);
-			name = CullenTests;
-			productName = CullenTests;
-			productReference = C3ECAECC0277B2B389434D67 /* CullenTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
 		D0C3DE7A2EDD91AD0068307C /* Cullen */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = D0C3DE9C2EDD91AE0068307C /* Build configuration list for PBXNativeTarget "Cullen" */;
@@ -164,15 +79,11 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				D0C3DE7D2EDD91AD0068307C /* Cullen */,
+				D0C3DE7D2EDD91AD0068307C /* CullenApp */,
 			);
 			name = Cullen;
 			packageProductDependencies = (
-				D07A03210000000000000002 /* JustKittenDI */,
-				D0999ED52F4645E100D352C3 /* SwinjectAutoregistration */,
-				D055F2F22F66A1F900380F46 /* Kingfisher */,
-				D002A4832F6DC9040053419C /* PopGestureRecognizerSwiftUI */,
-				D0DE9E010000000000000002 /* DequeModule */,
+				A22222222222222222222222 /* CullenModule */,
 			);
 			productName = Cullen;
 			productReference = D0C3DE7B2EDD91AD0068307C /* Cullen.app */;
@@ -203,12 +114,7 @@
 			mainGroup = D0C3DE722EDD91AD0068307C;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				D07A03210000000000000001 /* XCRemoteSwiftPackageReference "justkitten-swift" */,
-				D043D9B52EDD9F37009F2100 /* XCRemoteSwiftPackageReference "SwiftLint" */,
-				D0999ED42F4645E100D352C3 /* XCRemoteSwiftPackageReference "SwinjectAutoregistration" */,
-				D055F2F12F66A1F900380F46 /* XCRemoteSwiftPackageReference "Kingfisher" */,
-				D002A4822F6DC9040053419C /* XCRemoteSwiftPackageReference "PopGestureRecognizerSwiftUI" */,
-				D0DE9E010000000000000001 /* XCRemoteSwiftPackageReference "swift-collections" */,
+				A44444444444444444444444 /* XCLocalSwiftPackageReference "." */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D0C3DE7C2EDD91AD0068307C /* Products */;
@@ -216,20 +122,12 @@
 			projectRoot = "";
 			targets = (
 				D0C3DE7A2EDD91AD0068307C /* Cullen */,
-				01A1C838F02C14A031332463 /* CullenTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		D0C3DE792EDD91AD0068307C /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		E5E7C40CD7BEDD47D24C4217 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -256,13 +154,6 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		235277B4F6E9DAC6F71BD284 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		D0C3DE772EDD91AD0068307C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -272,257 +163,42 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXTargetDependency section */
-		8B7DF8ABF1C4969FE33832D3 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = Cullen;
-			target = D0C3DE7A2EDD91AD0068307C /* Cullen */;
-			targetProxy = 5030C2FB85A12DADD1D7864C /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
-
 /* Begin XCBuildConfiguration section */
-		8A274764917EC6547F6DF2C7 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 2T7P8BR7NV;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				PRODUCT_BUNDLE_IDENTIFIER = ru.djachenko.ios.CullenTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Cullen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Cullen";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
 		D0C3DE9A2EDD91AE0068307C /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 87CA05E5AA190C9D446A20CE /* Configurations */;
+			baseConfigurationReferenceRelativePath = "Project-Debug.xcconfig";
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-				MTL_FAST_MATH = YES;
-				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
 		};
 		D0C3DE9B2EDD91AE0068307C /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = 87CA05E5AA190C9D446A20CE /* Configurations */;
+			baseConfigurationReferenceRelativePath = "Project-Release.xcconfig";
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
-				SDKROOT = iphoneos;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
 		D0C3DE9D2EDD91AE0068307C /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 179616E111B545BAAF873091 /* Cullen.xcconfig */;
+			baseConfigurationReferenceAnchor = 87CA05E5AA190C9D446A20CE /* Configurations */;
+			baseConfigurationReferenceRelativePath = "App-Debug.xcconfig";
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 2T7P8BR7NV;
-				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = CULLEN_DEV;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "ru.djachenko.ios.Cullen-dev";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "";
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
 		D0C3DE9E2EDD91AE0068307C /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 179616E111B545BAAF873091 /* Cullen.xcconfig */;
+			baseConfigurationReferenceAnchor = 87CA05E5AA190C9D446A20CE /* Configurations */;
+			baseConfigurationReferenceRelativePath = "App-Release.xcconfig";
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 2T7P8BR7NV;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Cullen;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = ru.djachenko.ios.Cullen;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "";
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
-		};
-		FEFF5B94FC527A19CD48EF79 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 2T7P8BR7NV;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				PRODUCT_BUNDLE_IDENTIFIER = ru.djachenko.ios.CullenTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Cullen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Cullen";
-			};
-			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		79D7257FFFDB0F6D10159750 /* Build configuration list for PBXNativeTarget "CullenTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				8A274764917EC6547F6DF2C7 /* Release */,
-				FEFF5B94FC527A19CD48EF79 /* Debug */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		D0C3DE762EDD91AD0068307C /* Build configuration list for PBXProject "Cullen" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -543,82 +219,18 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-		D002A4822F6DC9040053419C /* XCRemoteSwiftPackageReference "PopGestureRecognizerSwiftUI" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/hayek/PopGestureRecognizerSwiftUI";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.0.0;
-			};
+/* Begin XCLocalSwiftPackageReference section */
+		A44444444444444444444444 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
 		};
-		D043D9B52EDD9F37009F2100 /* XCRemoteSwiftPackageReference "SwiftLint" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/realm/SwiftLint";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.62.2;
-			};
-		};
-		D055F2F12F66A1F900380F46 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 8.8.0;
-			};
-		};
-		D07A03210000000000000001 /* XCRemoteSwiftPackageReference "justkitten-swift" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/djachenko/justkitten-swift";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.3.0;
-			};
-		};
-		D0999ED42F4645E100D352C3 /* XCRemoteSwiftPackageReference "SwinjectAutoregistration" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Swinject/SwinjectAutoregistration.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.9.1;
-			};
-		};
-		D0DE9E010000000000000001 /* XCRemoteSwiftPackageReference "swift-collections" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/apple/swift-collections.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.1.0;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
+/* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		D002A4832F6DC9040053419C /* PopGestureRecognizerSwiftUI */ = {
+		A22222222222222222222222 /* CullenModule */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = D002A4822F6DC9040053419C /* XCRemoteSwiftPackageReference "PopGestureRecognizerSwiftUI" */;
-			productName = PopGestureRecognizerSwiftUI;
-		};
-		D055F2F22F66A1F900380F46 /* Kingfisher */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D055F2F12F66A1F900380F46 /* XCRemoteSwiftPackageReference "Kingfisher" */;
-			productName = Kingfisher;
-		};
-		D07A03210000000000000002 /* JustKittenDI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D07A03210000000000000001 /* XCRemoteSwiftPackageReference "justkitten-swift" */;
-			productName = JustKittenDI;
-		};
-		D0999ED52F4645E100D352C3 /* SwinjectAutoregistration */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D0999ED42F4645E100D352C3 /* XCRemoteSwiftPackageReference "SwinjectAutoregistration" */;
-			productName = SwinjectAutoregistration;
-		};
-		D0DE9E010000000000000002 /* DequeModule */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D0DE9E010000000000000001 /* XCRemoteSwiftPackageReference "swift-collections" */;
-			productName = DequeModule;
+			package = A44444444444444444444444 /* XCLocalSwiftPackageReference "." */;
+			productName = CullenModule;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

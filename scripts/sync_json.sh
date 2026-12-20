@@ -14,7 +14,7 @@ fi
 # Wipe stale JSON files before copying so removed photosets don't persist
 find "$DEST" -maxdepth 1 -name '*.json' -delete
 
-find "$SOURCE" -maxdepth 1 -name '*.json' ! -name 'index.json' -exec cp -f {} "$DEST/" \;
+find -H "$SOURCE" -maxdepth 1 -name '*.json' ! -name 'index.json' -exec cp -f {} "$DEST/" \;
 
 # Regenerate index.json as a sorted JSON array of filenames
 python3 - "$SOURCE" "$DEST/index.json" << 'EOF'

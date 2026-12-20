@@ -1,0 +1,4 @@
+#include "App-Common.xcconfig"
+
+INFOPLIST_KEY_CFBundleDisplayName = Cullen
+PRODUCT_BUNDLE_IDENTIFIER = siberia.djachenko.ios.Cullen
