@@ -1,0 +1,60 @@
+{
+  "originHash" : "c41d03961e4dbc3989ed958e6b71560da0f58b9792028379edca0dba53b6c798",
+  "pins" : [
+    {
+      "identity" : "justkitten-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/djachenko/justkitten-swift",
+      "state" : {
+        "revision" : "a543a86412a6c20f5a7d9f241ce8ca3a471bf8a4",
+        "version" : "0.5.0"
+      }
+    },
+    {
+      "identity" : "kingfisher",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/onevcat/Kingfisher.git",
+      "state" : {
+        "revision" : "c92b84898e34ab46ff0dad86c02a0acbe2d87008",
+        "version" : "8.8.0"
+      }
+    },
+    {
+      "identity" : "popgesturerecognizerswiftui",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hayek/PopGestureRecognizerSwiftUI",
+      "state" : {
+        "revision" : "ca74d8683fd4f62453c670bb7a5d419e2b7a5934",
+        "version" : "2.0.0"
+      }
+    },
+    {
+      "identity" : "swift-collections",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-collections.git",
+      "state" : {
+        "revision" : "a0cb0954ecb21e4e31b0070e6ed5674e8556685a",
+        "version" : "1.6.0"
+      }
+    },
+    {
+      "identity" : "swinject",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Swinject/Swinject.git",
+      "state" : {
+        "revision" : "b685b549fe4d8ae265fc7a2f27d0789720425d69",
+        "version" : "2.10.0"
+      }
+    },
+    {
+      "identity" : "swinjectautoregistration",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Swinject/SwinjectAutoregistration.git",
+      "state" : {
+        "revision" : "fd9ffae5f666d37b4b3c210af2e16a10598342e4",
+        "version" : "2.9.1"
+      }
+    }
+  ],
+  "version" : 3
+}

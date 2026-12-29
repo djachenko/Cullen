@@ -20,3 +20,6 @@ memory/
 
 
 _worktrees/
+
+.build/
+.swiftpm/
